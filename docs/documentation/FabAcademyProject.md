@@ -52,8 +52,12 @@ I was fortunate to have learned about Wokwi last year during the TechTrek Projec
 
 **My Circuit Design:**  
 [View my Dual-Axis Solar Tracker Circuit](https://wokwi.com/projects/483539518837622785)
+
 **The Youtube I referred to:**  
 [Click here to watch the YouTube tutorial](https://youtu.be/E-8tgX-45ws)
+
+**My Previous Circuit design in Tinkercad**
+https://www.tinkercad.com/things/7sw39ygx1q9-dual-axis-solar-panel
 ### Components needed :
 1. *Arduino Uno R3 – 1*
  Acts as the brain of the system and processes the LDR readings.
@@ -84,5 +88,59 @@ I was fortunate to have learned about Wokwi last year during the TechTrek Projec
  For electrical connections.
 
 ### Designing the Cuircuit and Assembling
+
+Step 1.
+![Screenshot_2026-12-16_092449](https://drive.google.com/thumbnail?id=1PMtJJA3jR41Eq8oBgHpI1ls9PhZ4SMjG&sz=w800)Firstly assemble the components such as Arduino,Photoresistors and a bread board
+
+Step 2.
+![Screenshot_2026-12-16_092653](https://drive.google.com/thumbnail?id=1GOjCEBefU26-x8UXobdeEOiWpYNh71ZV&sz=w800)Connect the 5V power to the positive terminal of the Bread board and the GND with the Negative terminal of the board. (Power is RED and GND is BLACK)
+
+Step 3.
+![Screenshot_2026-12-16_093036](https://drive.google.com/thumbnail?id=1mEukDEOJfuV7_EJVLpKhJk-RpNkbjO3u&sz=w800)Now we have to connect the Photoresistor with the Arduino to communicate. Connect the VCC of the Photoresistor with the Positive terminal of the Bread board for power, GND with the negative terminal of the board and the Analogue Output Pin of the LDR with the Analogue input pin of the Arduino.
+
+Step 4.
+![Screenshot_2026-12-16_093012](https://drive.google.com/thumbnail?id=13S9uDDxMyyT_t5VMkcWd2VrgN6a1njb-&sz=w800) Connect that way for all the 4 Photoresistors as light needs to be detected from all the 4 directions.
+
+Step 5.
+![Screenshot_2026-12-16_093524](https://drive.google.com/thumbnail?id=1jjE-i4ELUXDSRPhuldOUSaA1KRtT2AIy&sz=w800)Now add Two Stepper motors and Two A4988 motor drivers which acts as a bridge between the Arduino and the Stepper Motor.
+
+Step 6.
+![Screenshot_2026-12-16_095004](https://drive.google.com/thumbnail?id=13zuQG5NwG6k7o1aU-u8SZSz9bLowh-A6&sz=w800)Connect the Motor driver with the Arduino, with the Stepper Motor and the Bread Board
+RST ↔ SLP
+EN → GND
+1A → A+
+1B → A−
+2A → B+
+2B → B−
+Follow this order for the proper connection of the Motor Driver.
+
+Step 7. 
+![Screenshot_2026-12-16_095111](https://drive.google.com/thumbnail?id=1ICu0OXwQhqPGUqYvBj2V2JJ7VjF2wIY5&sz=w800)Also to clearly see the different wire connections, we can change the colour to recognize them.
+- Red (VDD → 5V)
+- Black(GND → GND)
+- Orange(STEP → Arduino)
+-  Yellow(DIR → Arduino)
+-  Green(RESET → SLEEP)
+-  Blue(Motor coil connections)
+-  Purple(Sensor signal wires)
+
+Step 8. 
+![Screenshot_2026-12-16_095734](https://drive.google.com/thumbnail?id=1Ypd2JKRErOgF0bs12CmQmLfYz95vwr9E&sz=w800)Connect with the other Stepper motor.
+
+Step 9.
+![Screenshot_2026-12-16_100018](https://drive.google.com/thumbnail?id=1y3xEARpqEV6YEgOuldZL_mm-CpewxxaB&sz=w800)Connect the LCD with the Arduino to display the readings.
+
+Step 10.
+![Screenshot_2026-12-16_100329](https://drive.google.com/thumbnail?id=1xp_rkhi_roDWBJf5EmPsk9lnYf_mKoO7&sz=w800)Horray! Your design is ready and it is working properly.
+
+### Comparison with my Previous Circuit Design.
+![Untitled_Design](https://drive.google.com/thumbnail?id=1GZgP6nFwHxKjpiI0RmzLsNI2REPzCRIU&sz=w800)Upper on in Tinkercad 
+Below in Wokwi
+
+
+
+
+
+
 
 
