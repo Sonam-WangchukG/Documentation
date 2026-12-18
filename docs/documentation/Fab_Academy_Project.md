@@ -1,3 +1,4 @@
+
 <h1 align="center">Fab Academy Project</h1>
 
 <p align="center">17.12.2026</p>
@@ -74,7 +75,7 @@ I was fortunate to have learned about Wokwi last year during the TechTrek Projec
 
 [View my previous Dual-Axis Solar Tracker circuit](https://www.tinkercad.com/things/7sw39ygx1q9-dual-axis-solar-panel)
 
-##  Components Required
+## Components Required
 
 ### 1. Arduino Uno R3 – 1
 
@@ -242,6 +243,7 @@ Hooray! The circuit design is complete and the simulation is working properly.
 **Video on the explanation of the Circuit   Simulation:**
 
 [Video on Simulation Explanation](https://drive.google.com/file/d/1hUk0_--pYjDr9zlC3or0U2Je_ZCONE-A/view?usp=sharing)
+
 ---
 
 # 5. Comparison with My Previous Circuit Design
@@ -252,6 +254,7 @@ Hooray! The circuit design is complete and the simulation is working properly.
 
 ## CODE – Got from the Internet, Modified and Debugged with the Help of ChatGPT
 
+```cpp
 #include <Wire.h>
 #include <LiquidCrystal_I2C.h>
 
@@ -305,7 +308,6 @@ void moveMotor(int stepPin, int dirPin, int direction) {
 }
 
 void loop() {
-
   // Read all four light sensors
   int topLeft = analogRead(TL);
   int topRight = analogRead(TR);
@@ -362,7 +364,7 @@ void loop() {
 
   delay(100);
 }
-
+```
 
 # 6. 3-D Design
 
@@ -380,12 +382,7 @@ For my 3D model I used Fusion 360. It was a great platform where we design and e
 
 ### Sketch Plan
 
-<p align="center">
-  <img 
-
 ![IMG_20261218_190513](https://drive.google.com/thumbnail?id=1UN8cArD-CzEa-1G5k-Zv08tVjuJWylDq&sz=w800)
-
-</p>
 
 I sketched my design first to get a clear idea of how the parts would fit together before creating the 3D model.
 
@@ -405,21 +402,17 @@ Everything has a base. Therefore, we have to make a rectangular base for the tra
 
 Since we cannot put an actual design of the stepper motor in the design, the box on top of the base acts as a placeholder.
 
-### Step 3. Stepper Motor Design
+### Step 3: Creating the Motor Opening
 
-<p align="center">
-  <img src="https://drive.google.com/thumbnail?id=1kI-o66BfzalX-5cRurhK_1DwG3a4B9FU&sz=w800" width="700">
-</p>
+![Motor Opening Design](https://drive.google.com/thumbnail?id=1kI-o66BfzalX-5cRurhK_1DwG3a4B9FU&sz=w800)
 
-Hypothetical design of the stepper motor. Thereby, make a hole in the box.
+I designed the opening for the stepper motor so that it could fit into the base structure.
 
-### Step 4. Extrude the Hole
+### Step 4: Extruding the Hole
 
-<p align="center">
-  <img src="https://drive.google.com/thumbnail?id=1j-WULCAhwLJuJVK4-r1C7psxM3B1r62k&sz=w800" width="700">
-</p>
+![Extruded Motor Hole](https://drive.google.com/thumbnail?id=1j-WULCAhwLJuJVK4-r1C7psxM3B1r62k&sz=w800)
 
-Now we have a placeholder of the azimuth stepper motor.
+I extruded the hole to create space for the motor placeholder.
 
 ### Step 5. Rotating Platform
 
@@ -469,10 +462,10 @@ Now design a rectangular frame for the solar panel.
 
 Boom! Your design is ready. You can add an image of the solar panel from online, but it should be in PNG format.
 
-
 **The video of step by step design of my 3-D model:**
 
 [Step-by-Step Design of My 3D Model](https://drive.google.com/file/d/1TiHnKpOXuy2qeUjS8bJAuYA4q048y2I9/view?usp=drive_link)
+
 ---
 
 # 7. Comparison with My Previous Circuit Design
@@ -484,8 +477,10 @@ Boom! Your design is ready. You can add an image of the solar panel from online,
 - Top one- (My initial design of the previous Fab Academy Project.)
 - Below one - (New one, more improvised.)
 
-**Video of my 3-D design process:** 
+**Video of my 3-D design process:**
 
 [Step-by-Step Design of My 3D Model](https://drive.google.com/file/d/1TiHnKpOXuy2qeUjS8bJAuYA4q048y2I9/view?usp=drive_link)
-<br> 
+
+<br>
+
 <h1 align="center">Thank You!</h1>
