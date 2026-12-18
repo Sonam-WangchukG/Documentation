@@ -426,4 +426,4 @@ Boom! Your design is ready. You can add an image of the solar panel from online,
 # Comparison with My Previous Circuit Design
 ![Untitled_Design_(1)](https://drive.google.com/thumbnail?id=1qaEpZuuEKWe2vZjUYtNzPyL6m_iCxYQ4&sz=w800)
 Top one- My initial design of the Fav=b Academy Project
-Below one - New one, more improvised. 
+Below one - New one, more improvised. why
