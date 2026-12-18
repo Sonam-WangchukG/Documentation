@@ -8,7 +8,7 @@ hide:
 <!-- 👇 Replace YOUR_FILE_ID with your Google Drive image file ID -->
 <div class="hero-section has-bg-image" style="background: linear-gradient(135deg, rgba(57,73,171,0.85), rgba(26,35,126,0.9)), url('https://raw.githubusercontent.com/Sonam-WangchukG/Website.2/main/docs/assets/sonam-photo.webp') center/cover no-repeat;" markdown>
 
-#  Kuzuzangpola!
+# Kuzuzangpola!
 
 </div>
 ---
