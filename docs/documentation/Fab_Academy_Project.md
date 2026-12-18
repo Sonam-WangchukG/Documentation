@@ -11,11 +11,11 @@
 
 ---
 
-# 1. About My Project
+## 1. About My Project
 
 Initially, I came up with three project ideas that could address practical needs in our school and community. I wanted to explore how electronics, sensors and mechanical design could be used to create useful solutions.
 
-## A. Improved Dual-Axis Solar Tracker
+### A. Improved Dual-Axis Solar Tracker
 
 <p align="center">
   <img src="https://drive.google.com/thumbnail?id=1QZjFS-57w6KFuJZH_Iv-pPVApg6njCV1&sz=w800" width="700">
@@ -23,7 +23,7 @@ Initially, I came up with three project ideas that could address practical needs
 
 An improved version of my previous solar tracker project. It would use two stepper motors and four LDR sensors to track sunlight along two axes, allowing the solar panel to adjust its position throughout the day and capture more sunlight.
 
-## B. Smart Irrigation System
+### B. Smart Irrigation System
 
 <p align="center">
   <img src="https://drive.google.com/thumbnail?id=10SUsyD28MDv0Or99eaDnDCP3Ui-a_Hwo&sz=w800" width="700">
@@ -31,7 +31,7 @@ An improved version of my previous solar tracker project. It would use two stepp
 
 A system that automatically waters plants based on the moisture level of the soil. It would use soil moisture sensors to detect when the soil becomes dry and activate a water pump when needed. I thought this could be useful for the school's farm and gardens by reducing manual watering and unnecessary water use.
 
-## C. Smart Water Filtration Monitoring System
+### C. Smart Water Filtration Monitoring System
 
 <p align="center">
   <img src="https://drive.google.com/thumbnail?id=13I7aqKDNocKUyMdIAL9_44-zJ7WgWgm9&sz=w800" width="700">
@@ -41,7 +41,7 @@ A system that monitors the quality of water after it passes through a filtration
 
 ---
 
-# 2. Why I Chose the Dual-Axis Solar Tracker
+## 2. Why I Chose the Dual-Axis Solar Tracker
 
 After considering all three ideas, I decided to work on the Dual-Axis Solar Tracker. I was inspired by seeing solar panels installed on top of the Dzongs and dormitories, which made me curious about how their efficiency could be improved.
 
@@ -55,7 +55,7 @@ I chose this project because it connects with my interest in electronics, engine
 
 ---
 
-# 3. Circuit Design
+## 3. Circuit Design
 
 I was fortunate to have learned about Wokwi last year during the TechTrek Project, so I was already familiar with the platform. However, I had not used it much and was still unfamiliar with many of its tools and features. Through the process of designing a circuit for the selection process, I got the opportunity to explore the platform further and improve my understanding of how to use it.
 
@@ -75,9 +75,9 @@ I was fortunate to have learned about Wokwi last year during the TechTrek Projec
 
 [View my previous Dual-Axis Solar Tracker circuit](https://www.tinkercad.com/things/7sw39ygx1q9-dual-axis-solar-panel)
 
-## Components Required
+### Components Required
 
-### 1. Arduino Uno R3 – 1
+#### 1. Arduino Uno R3 – 1
 
 Acts as the brain of the system and processes the readings from the LDR sensors.
 
@@ -85,7 +85,7 @@ Acts as the brain of the system and processes the readings from the LDR sensors.
   <img src="https://drive.google.com/thumbnail?id=17-QKNboG8_d0ImEauzbX2aiSQciIqcui&sz=w800" width="700">
 </p>
 
-### 2. Photoresistor Modules – 4
+#### 2. Photoresistor Modules – 4
 
 Detect light from four different directions to determine where the solar panel should turn.
 
@@ -93,7 +93,7 @@ Detect light from four different directions to determine where the solar panel s
   <img src="https://drive.google.com/thumbnail?id=1PpxqhX9QwJa65rHGwTAxUSInmAMpbNhW&sz=w400" width="500">
 </p>
 
-### 3. NEMA 17 Stepper Motors – 2
+#### 3. NEMA 17 Stepper Motors – 2
 
 - One for horizontal rotation (azimuth).
 - One for vertical movement (elevation).
@@ -102,7 +102,7 @@ Detect light from four different directions to determine where the solar panel s
   <img src="https://drive.google.com/thumbnail?id=1GzdycmUmJL8NcS9GHg3qM4fKyh4phBRr&sz=w800" width="700">
 </p>
 
-### 4. A4988 Motor Drivers – 2
+#### 4. A4988 Motor Drivers – 2
 
 Control the two stepper motors using signals from the Arduino.
 
@@ -110,7 +110,7 @@ Control the two stepper motors using signals from the Arduino.
   <img src="https://drive.google.com/thumbnail?id=1lYpxtvdSSiHFxT6rWEcDLIDup-9J0a4J&sz=w800" width="700">
 </p>
 
-### 5. LCD 1602 with I2C Module – 1
+#### 5. LCD 1602 with I2C Module – 1
 
 Displays sensor readings or the tracker status.
 
@@ -118,7 +118,7 @@ Displays sensor readings or the tracker status.
   <img src="https://drive.google.com/thumbnail?id=1dFFPsSHqjlEoShwcOkvaaIbODd6guLl_&sz=w800" width="700">
 </p>
 
-### 6. Breadboard – 1
+#### 6. Breadboard – 1
 
 Used to connect the different circuit components without soldering.
 
@@ -126,15 +126,15 @@ Used to connect the different circuit components without soldering.
   <img src="https://drive.google.com/thumbnail?id=1ZVlg1Dl-CpXLH1f4hdN6D5ewd2_UecC5&sz=w800" width="700">
 </p>
 
-### 7. Jumper Wires
+#### 7. Jumper Wires
 
 Used to establish electrical connections between the different components.
 
 ---
 
-# 4. Designing the Circuit and Assembling the Components
+## 4. Designing the Circuit and Assembling the Components
 
-## Step 1: Placing the Components
+### Step 1: Placing the Components
 
 <p align="center">
   <img src="https://drive.google.com/thumbnail?id=1PMtJJA3jR41Eq8oBgHpI1ls9PhZ4SMjG&sz=w800" width="700">
@@ -142,7 +142,7 @@ Used to establish electrical connections between the different components.
 
 First, assemble the main components, such as the Arduino, photoresistor modules and breadboard.
 
-## Step 2: Connecting the Power Supply
+### Step 2: Connecting the Power Supply
 
 <p align="center">
   <img src="https://drive.google.com/thumbnail?id=1GOjCEBefU26-x8UXobdeEOiWpYNh71ZV&sz=w800" width="700">
@@ -153,7 +153,7 @@ Connect the 5V pin of the Arduino to the positive terminal of the breadboard and
 - Red represents positive power.
 - Black represents GND.
 
-## Step 3: Connecting the LDR Sensor
+### Step 3: Connecting the LDR Sensor
 
 <p align="center">
   <img src="https://drive.google.com/thumbnail?id=1mEukDEOJfuV7_EJVLpKhJk-RpNkbjO3u&sz=w800" width="700">
@@ -165,7 +165,7 @@ Now, connect the LDR sensor module to the Arduino so that it can communicate wit
 - Connect GND to the negative terminal.
 - Connect the analogue output pin of the LDR module to an analogue input pin of the Arduino.
 
-## Step 4: Connecting All Four LDR Sensors
+### Step 4: Connecting All Four LDR Sensors
 
 <p align="center">
   <img src="https://drive.google.com/thumbnail?id=13S9uDDxMyyT_t5VMkcWd2VrgN6a1njb-&sz=w800" width="700">
@@ -173,7 +173,7 @@ Now, connect the LDR sensor module to the Arduino so that it can communicate wit
 
 Repeat the same connections for all four LDR sensors. This allows the system to detect light from four different directions.
 
-## Step 5: Adding the Stepper Motors and Drivers
+### Step 5: Adding the Stepper Motors and Drivers
 
 <p align="center">
   <img src="https://drive.google.com/thumbnail?id=1jjE-i4ELUXDSRPhuldOUSaA1KRtT2AIy&sz=w800" width="700">
@@ -181,7 +181,7 @@ Repeat the same connections for all four LDR sensors. This allows the system to 
 
 Next, add two stepper motors and two A4988 motor drivers. The motor drivers act as an interface between the Arduino and the stepper motors, allowing the Arduino to control their movement.
 
-## Step 6: Connecting the A4988 Motor Drivers
+### Step 6: Connecting the A4988 Motor Drivers
 
 <p align="center">
   <img src="https://drive.google.com/thumbnail?id=13zuQG5NwG6k7o1aU-u8SZSz9bLowh-A6&sz=w800" width="700">
@@ -200,7 +200,7 @@ The following connections are used for the driver:
 
 Follow the correct pin connections for the motor driver to ensure that the stepper motor operates properly.
 
-## Step 7: Organising the Wire Colours
+### Step 7: Organising the Wire Colours
 
 <p align="center">
   <img src="https://drive.google.com/thumbnail?id=1ICu0OXwQhqPGUqYvBj2V2JJ7VjF2wIY5&sz=w800" width="700">
@@ -216,7 +216,7 @@ To make the circuit easier to understand, I changed the colours of the wires so 
 - Blue – Motor coil connections
 - Purple – Sensor signal wires
 
-## Step 8: Connecting the Second Stepper Motor
+### Step 8: Connecting the Second Stepper Motor
 
 <p align="center">
   <img src="https://drive.google.com/thumbnail?id=1Ypd2JKRErOgF0bs12CmQmLfYz95vwr9E&sz=w800" width="700">
@@ -224,7 +224,7 @@ To make the circuit easier to understand, I changed the colours of the wires so 
 
 Repeat the same process to connect the second stepper motor and its A4988 driver to the Arduino.
 
-## Step 9: Connecting the LCD Display
+### Step 9: Connecting the LCD Display
 
 <p align="center">
   <img src="https://drive.google.com/thumbnail?id=1y3xEARpqEV6YEgOuldZL_mm-CpewxxaB&sz=w800" width="700">
@@ -232,7 +232,7 @@ Repeat the same process to connect the second stepper motor and its A4988 driver
 
 Finally, connect the LCD display to the Arduino using the I2C connections. The display helps show the sensor readings and the status of the tracker.
 
-## Step 10: Final Circuit Design
+### Step 10: Final Circuit Design
 
 <p align="center">
   <img src="https://drive.google.com/thumbnail?id=1xp_rkhi_roDWBJf5EmPsk9lnYf_mKoO7&sz=w800" width="700">
@@ -240,19 +240,18 @@ Finally, connect the LCD display to the Arduino using the I2C connections. The d
 
 Hooray! The circuit design is complete and the simulation is working properly.
 
-**Video on the explanation of the Circuit Simulation:**
+**Video on the explanation of the Circuit   Simulation:**
 
 [Video on Simulation Explanation](https://drive.google.com/file/d/1hUk0_--pYjDr9zlC3or0U2Je_ZCONE-A/view?usp=sharing)
-
 ---
 
-# 5. Comparison with My Previous Circuit Design
+## 5. Comparison with My Previous Circuit Design
 
 <p align="center">
   <img src="https://drive.google.com/thumbnail?id=1GZgP6nFwHxKjpiI0RmzLsNI2REPzCRIU&sz=w800" width="800">
 </p>
 
-## CODE – Got from the Internet, Modified and Debugged with the Help of ChatGPT
+### CODE – Got from the Internet, Modified and Debugged with the Help of ChatGPT
 
 ```cpp
 #include <Wire.h>
@@ -366,9 +365,7 @@ void loop() {
 }
 ```
 
----
-
-# 6. 3-D Design
+## 6. 3-D Design
 
 For my 3D model I used Fusion 360. It was a great platform where we design and explore. Through the process I could learn many new features which I didn't know before.
 
@@ -380,15 +377,15 @@ For my 3D model I used Fusion 360. It was a great platform where we design and e
 
 [https://youtu.be/7lKpzGtoQX0](https://youtu.be/7lKpzGtoQX0)
 
-## Steps to make the Dual Axis Solar Tracker 2.0
+### Steps to make the Dual Axis Solar Tracker 2.0
 
-### Sketch Plan
+#### Sketch Plan
 
 ![IMG_20261218_190513](https://drive.google.com/thumbnail?id=1UN8cArD-CzEa-1G5k-Zv08tVjuJWylDq&sz=w800)
 
 I sketched my design first to get a clear idea of how the parts would fit together before creating the 3D model.
 
-### Step 1. Base
+#### Step 1. Base
 
 <p align="center">
   <img src="https://drive.google.com/thumbnail?id=1CnjKGAGKeqb4oUUMftviU8SwkTzWv7Pn&sz=w800" width="700">
@@ -396,7 +393,7 @@ I sketched my design first to get a clear idea of how the parts would fit togeth
 
 Everything has a base. Therefore, we have to make a rectangular base for the tracker.
 
-### Step 2. Placeholder for the Stepper Motor
+#### Step 2. Placeholder for the Stepper Motor
 
 <p align="center">
   <img src="https://drive.google.com/thumbnail?id=18uJEOP7bAH-YVDAnCpOm3stTFDsKtZh8&sz=w800" width="700">
@@ -404,19 +401,19 @@ Everything has a base. Therefore, we have to make a rectangular base for the tra
 
 Since we cannot put an actual design of the stepper motor in the design, the box on top of the base acts as a placeholder.
 
-### Step 3: Creating the Motor Opening
+#### Step 3: Creating the Motor Opening
 
 ![Motor Opening Design](https://drive.google.com/thumbnail?id=1kI-o66BfzalX-5cRurhK_1DwG3a4B9FU&sz=w800)
 
 I designed the opening for the stepper motor so that it could fit into the base structure.
 
-### Step 4: Extruding the Hole
+#### Step 4: Extruding the Hole
 
 ![Extruded Motor Hole](https://drive.google.com/thumbnail?id=1j-WULCAhwLJuJVK4-r1C7psxM3B1r62k&sz=w800)
 
 I extruded the hole to create space for the motor placeholder.
 
-### Step 5. Rotating Platform
+#### Step 5. Rotating Platform
 
 <p align="center">
   <img src="https://drive.google.com/thumbnail?id=1r6YruETKqM2RhjflCGNR-c1FTPrNmeMb&sz=w800" width="700">
@@ -424,7 +421,7 @@ I extruded the hole to create space for the motor placeholder.
 
 Design a circular rotating platform on top of the horizontal-axis stepper motor.
 
-### Step 6. Vertical Support
+#### Step 6. Vertical Support
 
 <p align="center">
   <img src="https://drive.google.com/thumbnail?id=1VYImceGhHhqG-ybPTKcuTmA1kY34Oi5e&sz=w800" width="700">
@@ -432,7 +429,7 @@ Design a circular rotating platform on top of the horizontal-axis stepper motor.
 
 Design two vertical supports from the two end edges, which will support the solar panel frame.
 
-### Step 7. Horizontal Stepper Motor
+#### Step 7. Horizontal Stepper Motor
 
 <p align="center">
   <img src="https://drive.google.com/thumbnail?id=1mIGqs7BOgV7JJsmV0CQasm8hBOQKBKc5&sz=w800" width="700">
@@ -440,7 +437,7 @@ Design two vertical supports from the two end edges, which will support the sola
 
 Place a placeholder for a vertical stepper motor on one of the vertical supports. Also, make a hole between the vertical supports to later put a horizontal support.
 
-### Step 8. Horizontal Support
+#### Step 8. Horizontal Support
 
 <p align="center">
   <img src="https://drive.google.com/thumbnail?id=1p9m0qPKEEV8robOXPaXizMHd0lD5t2S4&sz=w800" width="700">
@@ -448,7 +445,7 @@ Place a placeholder for a vertical stepper motor on one of the vertical supports
 
 Now design two horizontal supports using the holes that you made earlier.
 
-### Step 9. Frame
+#### Step 9. Frame
 
 <p align="center">
   <img src="https://drive.google.com/thumbnail?id=1XGgCyI6Ee4VWbcJYIeJRUD9XiCQz1TD2&sz=w800" width="700">
@@ -456,7 +453,7 @@ Now design two horizontal supports using the holes that you made earlier.
 
 Now design a rectangular frame for the solar panel.
 
-### Step 10. Dual-Axis Solar Tracker
+#### Step 10. Dual-Axis Solar Tracker
 
 <p align="center">
   <img src="https://drive.google.com/thumbnail?id=14sm4clMufkXfkEwWoGbL6jLa1LnSdKa2&sz=w800" width="800">
@@ -470,7 +467,7 @@ Boom! Your design is ready. You can add an image of the solar panel from online,
 
 ---
 
-# 7. Comparison with My Previous Circuit Design
+## 7. Comparison with My Previous Circuit Design
 
 <p align="center">
   <img src="https://drive.google.com/thumbnail?id=1qaEpZuuEKWe2vZjUYtNzPyL6m_iCxYQ4&sz=w800" width="800">
