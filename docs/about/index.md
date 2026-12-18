@@ -1,8 +1,4 @@
 
----
-title: About me
----
-
 # About Me
 
 <div class="profile-section" markdown>
@@ -73,10 +69,5 @@ I am an open-minded and curious student from Bhutan who enjoys exploring new ide
 
 <hr class="section-divider">
 
-## 📬 Contact
 
-| Platform | Link |
-|----------|------|
-| GitHub | Add your GitHub profile link |
-| Email | Add your email address |
-| Website | Add your personal website link |
+
