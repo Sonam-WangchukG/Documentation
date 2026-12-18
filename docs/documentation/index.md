@@ -1,8 +1,3 @@
-
----
-title: Documentation
----
-
 # 📚 Documentation Overview
 
 Welcome to my documentation section! Here, I have documented my learning experiences, experiments and projects related to astronomy, electronics and engineering.

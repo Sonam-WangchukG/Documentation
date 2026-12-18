@@ -240,7 +240,7 @@ Finally, connect the LCD display to the Arduino using the I2C connections. The d
 
 Hooray! The circuit design is complete and the simulation is working properly.
 
-**Video on the explanation of the Circuit   Simulation:**
+**Video on the explanation of the Circuit Simulation:**
 
 [Video on Simulation Explanation](https://drive.google.com/file/d/1hUk0_--pYjDr9zlC3or0U2Je_ZCONE-A/view?usp=sharing)
 
@@ -366,6 +366,8 @@ void loop() {
 }
 ```
 
+---
+
 # 6. 3-D Design
 
 For my 3D model I used Fusion 360. It was a great platform where we design and explore. Through the process I could learn many new features which I didn't know before.
@@ -480,7 +482,5 @@ Boom! Your design is ready. You can add an image of the solar panel from online,
 **Video of my 3-D design process:**
 
 [Step-by-Step Design of My 3D Model](https://drive.google.com/file/d/1TiHnKpOXuy2qeUjS8bJAuYA4q048y2I9/view?usp=drive_link)
-
-<br>
 
 <h1 align="center">Thank You!</h1>
