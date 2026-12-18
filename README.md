@@ -11,7 +11,7 @@ Perfect for students to document their learning, projects, and portfolio.
 ## ✨ Features
 
 - 🎨 **Modern Design** — Material theme with dark/light mode toggle
-- 📑 **4-Tab Navigation** — Home, About Me, Documentation, Projects
+- 📑 **4-Tab Navigation** — Home, About Me, Documentation 
 - 📝 **Markdown-Based** — Write content in simple Markdown files
 - 🖼️ **Google Drive Images** — Embed images directly from Google Drive
 - 📱 **Responsive** — Looks great on desktop and mobile
