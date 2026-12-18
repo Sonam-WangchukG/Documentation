@@ -7,13 +7,12 @@
 #   3. Open http://127.0.0.1:8000
 # ============================================================
 
-site_name: My Documentation Site          # ← Change to your name / project
+site_name: Sonam Wangchuk Ghaley         # ← Change to your name / project
 site_url: https://yourusername.github.io/yourrepo/  # ← Change: https://<username>.github.io/<repo>/
-site_description: A personal documentation site for showcasing work, learning, and projects.
-site_author: Your Name                    # ← Change to your name
+site_author: Sonam Wangchuk Ghaley                    # ← Change to your name
 
 repo_url: https://github.com/yourusername/yourrepo  # ← Change to your GitHub repo URL
-repo_name: yourusername/yourrepo                    # ← Change to username/reponame
+repo_name: Sonam-WangchukG                   # ← Change to username/reponame
 
 # ── Theme ────────────────────────────────────────────────────
 theme:
@@ -148,19 +147,5 @@ nav:
 
   - Documentation:
       - Overview: documentation/index.md
-      - Deploy to GitHub Pages: documentation/github-deployment.md
-      - Panoptes Basics : documentation/panoptes_basic.md 
-      - Stacking with Siril : documentation/image_statcking_Siril.md
-      - Light Curve with Auto Wisp: documentation/Astrometry_net.md
-      - Expectation and Roles : documentation/expectation.md
-      - Getting Started Guide: documentation/getting-started.md
-      - Basic Simulation TinkerCad : documentation/basic_simulation.md
-      - Softwares : documentation/installation.md 
-      - Blinking LED : documentation/led_blink.md
-      - Blank Template: documentation/template.md
+      - Astrometry: documentation/Astrometry_net.md
       - Fab Academy Project: documentation/Fab_Academy_Project.md
-
-  - Projects:
-      - Overview: projects/index.md
-      - Laser Log : projects/laser_log.md
-      - "Project Template": projects/project-template.md
