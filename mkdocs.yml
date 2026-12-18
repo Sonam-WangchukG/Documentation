@@ -151,14 +151,14 @@ nav:
       - Deploy to GitHub Pages: documentation/github-deployment.md
       - Panoptes Basics : documentation/panoptes_basic.md 
       - Stacking with Siril : documentation/image_statcking_Siril.md
-      - Light Curve with Auto Wisp: documentation/auto_wisp.md
+      - Light Curve with Auto Wisp: documentation/Astrometry_net.md
       - Expectation and Roles : documentation/expectation.md
       - Getting Started Guide: documentation/getting-started.md
       - Basic Simulation TinkerCad : documentation/basic_simulation.md
       - Softwares : documentation/installation.md 
       - Blinking LED : documentation/led_blink.md
       - Blank Template: documentation/template.md
-      - Fab Academy Project: documentation/FabAcademyProject.md
+      - Fab Academy Project: documentation/Fab_Academy_Project.md
 
   - Projects:
       - Overview: projects/index.md
