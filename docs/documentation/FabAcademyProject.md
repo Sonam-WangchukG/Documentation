@@ -84,12 +84,12 @@ Acts as the brain of the system and processes the readings from the LDR sensors.
   <img src="https://drive.google.com/thumbnail?id=17-QKNboG8_d0ImEauzbX2aiSQciIqcui&sz=w800" width="700">
 </p>
 
-### 2. LDR Sensor Modules – 4
+### 2. Photoresistor Modules – 4
 
 Detect light from four different directions to determine where the solar panel should turn.
 
 <p align="center">
-  <img src="https://drive.google.com/thumbnail?id=1PpxqhX9QwJa65rHGwTAxUSInmAMpbNhW&sz=w800" width="700">
+  <img src="https://drive.google.com/thumbnail?id=1PpxqhX9QwJa65rHGwTAxUSInmAMpbNhW&sz=w400" width="500">
 </p>
 
 ### 3. NEMA 17 Stepper Motors – 2
@@ -240,6 +240,7 @@ Finally, connect the LCD display to the Arduino using the I2C connections. The d
 Hooray! The circuit design is complete and the simulation is working properly.
 
 **Video on the explanation of the Circuit   Simulation:**
+
 [Video on Simulation Explanation](https://drive.google.com/file/d/1hUk0_--pYjDr9zlC3or0U2Je_ZCONE-A/view?usp=sharing)
 ---
 
@@ -251,31 +252,25 @@ Hooray! The circuit design is complete and the simulation is working properly.
 
 ## CODE – Got from the Internet, Modified and Debugged with the Help of ChatGPT
 
-```cpp
 #include <Wire.h>
 #include <LiquidCrystal_I2C.h>
 
-  delay(100);
-}
-```
-
----// LCD address and dimensions
+// LCD setup
 LiquidCrystal_I2C lcd(0x27, 16, 2);
 
-// Photoresistors
+// Photoresistor pins
 const int TL = A0;
 const int TR = A1;
 const int BL = A2;
 const int BR = A3;
 
-// Motor 1 - Azimuth
+// Stepper motor driver pins
 const int STEP1 = 2;
 const int DIR1 = 3;
-
-// Motor 2 - Elevation
 const int STEP2 = 4;
 const int DIR2 = 5;
 
+// Light difference required before movement
 const int tolerance = 50;
 
 void setup() {
@@ -288,33 +283,43 @@ void setup() {
 
   lcd.init();
   lcd.backlight();
+
   lcd.setCursor(0, 0);
   lcd.print("Dual Axis Solar");
   lcd.setCursor(0, 1);
   lcd.print("Tracker Ready");
+
   delay(2000);
+  lcd.clear();
 }
 
+// Move stepper motor by one step
 void moveMotor(int stepPin, int dirPin, int direction) {
   digitalWrite(dirPin, direction);
+
   digitalWrite(stepPin, HIGH);
   delayMicroseconds(10);
+
   digitalWrite(stepPin, LOW);
   delayMicroseconds(10);
 }
 
 void loop() {
+
+  // Read all four light sensors
   int topLeft = analogRead(TL);
   int topRight = analogRead(TR);
   int bottomLeft = analogRead(BL);
   int bottomRight = analogRead(BR);
 
+  // Calculate average light intensity
   int left = (topLeft + bottomLeft) / 2;
   int right = (topRight + bottomRight) / 2;
+
   int top = (topLeft + topRight) / 2;
   int bottom = (bottomLeft + bottomRight) / 2;
 
-  // Horizontal tracking
+  // Horizontal movement
   if (left > right + tolerance) {
     moveMotor(STEP1, DIR1, HIGH);
   }
@@ -322,7 +327,7 @@ void loop() {
     moveMotor(STEP1, DIR1, LOW);
   }
 
-  // Vertical tracking
+  // Vertical movement
   if (top > bottom + tolerance) {
     moveMotor(STEP2, DIR2, HIGH);
   }
@@ -330,7 +335,7 @@ void loop() {
     moveMotor(STEP2, DIR2, LOW);
   }
 
-  // LCD display
+  // Display readings on LCD
   lcd.setCursor(0, 0);
   lcd.print("L:");
   lcd.print(left);
@@ -344,6 +349,19 @@ void loop() {
   lcd.print(" B:");
   lcd.print(bottom);
   lcd.print("  ");
+
+  // Display readings in Serial Monitor
+  Serial.print("Left: ");
+  Serial.print(left);
+  Serial.print(" Right: ");
+  Serial.print(right);
+  Serial.print(" Top: ");
+  Serial.print(top);
+  Serial.print(" Bottom: ");
+  Serial.println(bottom);
+
+  delay(100);
+}
 
 
 # 6. 3-D Design
@@ -363,10 +381,13 @@ For my 3D model I used Fusion 360. It was a great platform where we design and e
 ### Sketch Plan
 
 <p align="center">
-  <img src="https://drive.google.com/thumbnail?id=1PHmjIkliw0gAnfCB1wH7o1oqjmWViIB9&sz=w800" width="700">
+  <img 
+
+![IMG_20261218_190513](https://drive.google.com/thumbnail?id=1UN8cArD-CzEa-1G5k-Zv08tVjuJWylDq&sz=w800)
+
 </p>
 
-I initially wanted to insert two realistic but wasn't able to add the motors but in the design there a a box type acting as the placeholder
+I sketched my design first to get a clear idea of how the parts would fit together before creating the 3D model.
 
 ### Step 1. Base
 
@@ -392,13 +413,13 @@ Since we cannot put an actual design of the stepper motor in the design, the box
 
 Hypothetical design of the stepper motor. Thereby, make a hole in the box.
 
-### Step 4. Extrude the Hole to Act as the Placeholder
+### Step 4. Extrude the Hole
 
 <p align="center">
   <img src="https://drive.google.com/thumbnail?id=1j-WULCAhwLJuJVK4-r1C7psxM3B1r62k&sz=w800" width="700">
 </p>
 
-Now we have a design of a stepper motor which just acts as a placeholder.
+Now we have a placeholder of the azimuth stepper motor.
 
 ### Step 5. Rotating Platform
 
@@ -422,7 +443,7 @@ Design two vertical supports from the two end edges, which will support the sola
   <img src="https://drive.google.com/thumbnail?id=1mIGqs7BOgV7JJsmV0CQasm8hBOQKBKc5&sz=w800" width="700">
 </p>
 
-Place a placeholder for a vertical stepper motor on one of the vertical supports. Also, make holes between the vertical supports to later put a horizontal support.
+Place a placeholder for a vertical stepper motor on one of the vertical supports. Also, make a hole between the vertical supports to later put a horizontal support.
 
 ### Step 8. Horizontal Support
 
@@ -449,7 +470,8 @@ Now design a rectangular frame for the solar panel.
 Boom! Your design is ready. You can add an image of the solar panel from online, but it should be in PNG format.
 
 
-The video of step by step design of my 3-D model.
+**The video of step by step design of my 3-D model:**
+
 [Step-by-Step Design of My 3D Model](https://drive.google.com/file/d/1TiHnKpOXuy2qeUjS8bJAuYA4q048y2I9/view?usp=drive_link)
 ---
 
@@ -461,5 +483,9 @@ The video of step by step design of my 3-D model.
 
 - Top one- (My initial design of the previous Fab Academy Project.)
 - Below one - (New one, more improvised.)
+
+**Video of my 3-D design process:** 
+
 [Step-by-Step Design of My 3D Model](https://drive.google.com/file/d/1TiHnKpOXuy2qeUjS8bJAuYA4q048y2I9/view?usp=drive_link)
+<br> 
 <h1 align="center">Thank You!</h1>
