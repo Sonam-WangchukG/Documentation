@@ -1,4 +1,4 @@
-# Fab Academy Project
+<h1 align="center">Fab Academy Project</h1>
 
 <p align="center">17.12.2026</p>
 
@@ -239,6 +239,8 @@ Finally, connect the LCD display to the Arduino using the I2C connections. The d
 
 Hooray! The circuit design is complete and the simulation is working properly.
 
+**Video on the explanation of the Circuit   Simulation:**
+[Video on Simulation Explanation](https://drive.google.com/file/d/1hUk0_--pYjDr9zlC3or0U2Je_ZCONE-A/view?usp=sharing)
 ---
 
 # 5. Comparison with My Previous Circuit Design
@@ -253,7 +255,11 @@ Hooray! The circuit design is complete and the simulation is working properly.
 #include <Wire.h>
 #include <LiquidCrystal_I2C.h>
 
-// LCD address and dimensions
+  delay(100);
+}
+```
+
+---// LCD address and dimensions
 LiquidCrystal_I2C lcd(0x27, 16, 2);
 
 // Photoresistors
@@ -339,11 +345,6 @@ void loop() {
   lcd.print(bottom);
   lcd.print("  ");
 
-  delay(100);
-}
-```
-
----
 
 # 6. 3-D Design
 
@@ -447,6 +448,9 @@ Now design a rectangular frame for the solar panel.
 
 Boom! Your design is ready. You can add an image of the solar panel from online, but it should be in PNG format.
 
+
+The video of step by step design of my 3-D model.
+[Step-by-Step Design of My 3D Model](https://drive.google.com/file/d/1TiHnKpOXuy2qeUjS8bJAuYA4q048y2I9/view?usp=drive_link)
 ---
 
 # 7. Comparison with My Previous Circuit Design
@@ -455,6 +459,7 @@ Boom! Your design is ready. You can add an image of the solar panel from online,
   <img src="https://drive.google.com/thumbnail?id=1qaEpZuuEKWe2vZjUYtNzPyL6m_iCxYQ4&sz=w800" width="800">
 </p>
 
-Top one- My initial design of the Fav=b Academy Project
-
-Below one - New one, more improvised.
+- Top one- (My initial design of the previous Fab Academy Project.)
+- Below one - (New one, more improvised.)
+[Step-by-Step Design of My 3D Model](https://drive.google.com/file/d/1TiHnKpOXuy2qeUjS8bJAuYA4q048y2I9/view?usp=drive_link)
+<h1 align="center">Thank You!</h1>
