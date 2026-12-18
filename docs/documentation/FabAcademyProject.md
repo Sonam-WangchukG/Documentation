@@ -235,4 +235,195 @@ Hooray! The circuit design is complete and the simulation is working properly.
 <img src="https://drive.google.com/thumbnail?id=1GZgP6nFwHxKjpiI0RmzLsNI2REPzCRIU&sz=w800" width="800">
 </p>
 
-**
+### CODE – Got from the Internet, Modified and Debugged with the Help of ChatGPT
+
+#include <Wire.h>
+#include <LiquidCrystal_I2C.h>
+
+// LCD address and dimensions
+LiquidCrystal_I2C lcd(0x27, 16, 2);
+
+// Photoresistors
+const int TL = A0;
+const int TR = A1;
+const int BL = A2;
+const int BR = A3;
+
+// Motor 1 - Azimuth
+const int STEP1 = 2;
+const int DIR1 = 3;
+
+// Motor 2 - Elevation
+const int STEP2 = 4;
+const int DIR2 = 5;
+
+const int tolerance = 50;
+
+void setup() {
+  pinMode(STEP1, OUTPUT);
+  pinMode(DIR1, OUTPUT);
+  pinMode(STEP2, OUTPUT);
+  pinMode(DIR2, OUTPUT);
+
+  Serial.begin(9600);
+
+  lcd.init();
+  lcd.backlight();
+  lcd.setCursor(0, 0);
+  lcd.print("Dual Axis Solar");
+  lcd.setCursor(0, 1);
+  lcd.print("Tracker Ready");
+  delay(2000);
+}
+
+void moveMotor(int stepPin, int dirPin, int direction) {
+  digitalWrite(dirPin, direction);
+  digitalWrite(stepPin, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(stepPin, LOW);
+  delayMicroseconds(10);
+}
+
+void loop() {
+  int topLeft = analogRead(TL);
+  int topRight = analogRead(TR);
+  int bottomLeft = analogRead(BL);
+  int bottomRight = analogRead(BR);
+
+  int left = (topLeft + bottomLeft) / 2;
+  int right = (topRight + bottomRight) / 2;
+  int top = (topLeft + topRight) / 2;
+  int bottom = (bottomLeft + bottomRight) / 2;
+
+  // Horizontal tracking
+  if (left > right + tolerance) {
+    moveMotor(STEP1, DIR1, HIGH);
+  }
+  else if (right > left + tolerance) {
+    moveMotor(STEP1, DIR1, LOW);
+  }
+
+  // Vertical tracking
+  if (top > bottom + tolerance) {
+    moveMotor(STEP2, DIR2, HIGH);
+  }
+  else if (bottom > top + tolerance) {
+    moveMotor(STEP2, DIR2, LOW);
+  }
+
+  // LCD display
+  lcd.setCursor(0, 0);
+  lcd.print("L:");
+  lcd.print(left);
+  lcd.print(" R:");
+  lcd.print(right);
+  lcd.print("  ");
+
+  lcd.setCursor(0, 1);
+  lcd.print("T:");
+  lcd.print(top);
+  lcd.print(" B:");
+  lcd.print(bottom);
+  lcd.print("  ");
+
+  delay(100);
+}
+
+## 3-D Design
+For my 3D model I used Fusion 360. It was a great platform where we design and explore. Through the process I could learn many new features which I didn't know before.
+
+**My 3D Design:**  
+[View my Dual-Axis Solar Tracker 3D Design](https://a360.co/3Ybpq4r)
+**The video I referred to improve my knowledge in Autodesk Fusion design.**
+[https://youtu.be/7lKpzGtoQX0](https://youtu.be/7lKpzGtoQX0)
+
+### Steps to make the Dual Axis Solar Tracker 2.0
+
+*Sketch Plan*
+![Screenshot_2026-12-18_145800](https://drive.google.com/thumbnail?id=1PHmjIkliw0gAnfCB1wH7o1oqjmWViIB9&sz=w800)
+I initially wanted to insert two realistic but wasn't able to add the motors but in the design there a a box type acting as the placeholder
+
+Step 1. Base
+
+<p align="center">
+  <img src="https://drive.google.com/thumbnail?id=1CnjKGAGKeqb4oUUMftviU8SwkTzWv7Pn&sz=w800" width="700">
+</p>
+
+Everything has a base. Therefore, we have to make a rectangular base for the tracker.
+
+Step 2. Placeholder for the Stepper Motor
+
+<p align="center">
+  <img src="https://drive.google.com/thumbnail?id=18uJEOP7bAH-YVDAnCpOm3stTFDsKtZh8&sz=w800" width="700">
+</p>
+
+Since we cannot put an actual design of the stepper motor in the design, the box on top of the base acts as a placeholder.
+
+Step 3. Stepper Motor Design
+
+<p align="center">
+  <img src="https://drive.google.com/thumbnail?id=1kI-o66BfzalX-5cRurhK_1DwG3a4B9FU&sz=w800" width="700">
+</p>
+
+Hypothetical design of the stepper motor. Thereby, make a hole in the box.
+
+Step 4. Extrude the Hole to Act as the Placeholder
+
+<p align="center">
+  <img src="https://drive.google.com/thumbnail?id=1j-WULCAhwLJuJVK4-r1C7psxM3B1r62k&sz=w800" width="700">
+</p>
+
+Now we have a design of a stepper motor which just acts as a placeholder.
+
+Step 5. Rotating Platform
+
+<p align="center">
+  <img src="https://drive.google.com/thumbnail?id=1r6YruETKqM2RhjflCGNR-c1FTPrNmeMb&sz=w800" width="700">
+</p>
+
+Design a circular rotating platform on top of the horizontal-axis stepper motor.
+
+Step 6. Vertical Support
+
+<p align="center">
+  <img src="https://drive.google.com/thumbnail?id=1VYImceGhHhqG-ybPTKcuTmA1kY34Oi5e&sz=w800" width="700">
+</p>
+
+Design two vertical supports from the two end edges, which will support the solar panel frame.
+
+Step 7. Horizontal Stepper Motor
+
+<p align="center">
+  <img src="https://drive.google.com/thumbnail?id=1mIGqs7BOgV7JJsmV0CQasm8hBOQKBKc5&sz=w800" width="700">
+</p>
+
+Place a placeholder for a vertical stepper motor on one of the vertical supports. Also, make holes between the vertical supports to later put a horizontal support.
+
+Step 8. Horizontal Support
+
+<p align="center">
+  <img src="https://drive.google.com/thumbnail?id=1p9m0qPKEEV8robOXPaXizMHd0lD5t2S4&sz=w800" width="700">
+</p>
+
+Now design two horizontal supports using the holes that you made earlier.
+
+Step 9. Frame
+
+<p align="center">
+  <img src="https://drive.google.com/thumbnail?id=1XGgCyI6Ee4VWbcJYIeJRUD9XiCQz1TD2&sz=w800" width="700">
+</p>
+
+Now design a rectangular frame for the solar panel.
+
+Step 10. Dual-Axis Solar Tracker
+
+<p align="center">
+  <img src="https://drive.google.com/thumbnail?id=14sm4clMufkXfkEwWoGbL6jLa1LnSdKa2&sz=w800" width="800">
+</p>
+
+Boom! Your design is ready. You can add an image of the solar panel from online, but it should be in PNG format.
+
+# Comparison with My Previous Circuit Design
+![Untitled_Design_(1)](https://drive.google.com/thumbnail?id=1qaEpZuuEKWe2vZjUYtNzPyL6m_iCxYQ4&sz=w800)
+Top one- My initial design of the Fav=b Academy Project
+Below one - New one, more improvised.
