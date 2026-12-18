@@ -33,7 +33,7 @@ Learn more about who I am, my background, education, and skills.
 
 ### 📚 Documentation
 
-Browse my notes, guides, and learning materials organized by topic.
+Browse my notes, documents, and learning materials made by me.
 
 [:octicons-arrow-right-24: View Documentation](documentation/index.md)
 
